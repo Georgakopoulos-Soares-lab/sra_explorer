@@ -14,7 +14,7 @@ from typing import Any, Literal, Optional
 
 from fastapi import BackgroundTasks, Request
 from pydantic import BaseModel
-from sqlalchemy import Integer, cast, desc, func, select, text
+from sqlalchemy import Integer, case, cast, desc, func, select, text
 from sqlalchemy.orm import Session
 
 from . import models
@@ -178,7 +178,10 @@ def top_queries(db: Session, days: Optional[int], source: Optional[str], limit: 
 
 def top_filters(db: Session, days: Optional[int], source: Optional[str], limit: int) -> dict:
     """Which filters are used (per field), and the most used values."""
-    pair = func.jsonb_each(E.filters).table_valued("key", "value").render_derived("f")
+    # Rows logged without filters hold JSON null (not SQL NULL), and jsonb_each
+    # fails on anything that isn't an object, so those count as no filters.
+    filters = case((func.jsonb_typeof(E.filters) == "object", E.filters), else_=text("'{}'::jsonb"))
+    pair = func.jsonb_each(filters).table_valued("key", "value").render_derived("f")
     field_stmt = _base(
         select(pair.c.key.label("field"), func.count().label("searches"))
         .select_from(E)
