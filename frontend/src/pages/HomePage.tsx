@@ -13,6 +13,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { api, type Stats } from '../api'
 import BrandName from '../components/BrandName'
+import TutorialVideo, { TUTORIAL_VIDEO_URL } from '../components/TutorialVideo'
 import { PUBLICATION } from '../config'
 
 const { Title, Paragraph, Text } = Typography
@@ -194,6 +195,19 @@ export default function HomePage() {
             How to cite
           </Button>
         </div>
+      </section>
+
+      <section className="mx-auto mb-12 max-w-3xl">
+        <TutorialVideo
+          caption={
+            <>
+              New here? This short tutorial walks through a search from start to finish.{' '}
+              <a href={TUTORIAL_VIDEO_URL} target="_blank" rel="noreferrer">
+                Watch on YouTube
+              </a>
+            </>
+          }
+        />
       </section>
 
       <section className="mb-12">

@@ -3,6 +3,7 @@ import { Anchor, Button, Card, Collapse, Grid, Typography } from 'antd'
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import BrandName from '../components/BrandName'
+import TutorialVideo, { TUTORIAL_VIDEO_URL } from '../components/TutorialVideo'
 
 const { Title, Paragraph, Text } = Typography
 
@@ -461,6 +462,7 @@ export default function HelpPage() {
   const isDesktop = Grid.useBreakpoint().lg ?? true
   const sections = [
     { key: 'start', title: 'Quick start' },
+    { key: 'video', title: 'Video tutorial' },
     ...TUTORIALS.map((t, i) => ({ key: t.key, title: `${i + 1}. ${t.title}` })),
     { key: 'faq', title: 'Questions' },
   ]
@@ -505,6 +507,23 @@ export default function HelpPage() {
                 </Card>
               </a>
             ))}
+          </div>
+        </section>
+
+        <section id="video" className="mb-8 scroll-mt-6">
+          <Title level={3}>Video tutorial</Title>
+          <Paragraph type="secondary" className="max-w-3xl">
+            Prefer to watch? This short video walks through a search from start to finish: describing the data, narrowing it
+            down with filters and getting the files.
+          </Paragraph>
+          <div className="max-w-3xl">
+            <TutorialVideo
+              caption={
+                <a href={TUTORIAL_VIDEO_URL} target="_blank" rel="noreferrer">
+                  Watch on YouTube
+                </a>
+              }
+            />
           </div>
         </section>
 
