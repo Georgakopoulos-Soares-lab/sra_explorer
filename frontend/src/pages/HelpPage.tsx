@@ -64,7 +64,7 @@ const TUTORIALS: Tutorial[] = [
       </>,
     ],
     tryIt: { to: `/search?${q({ q: EXAMPLE_TEXT })}`, label: 'Run this search' },
-    image: { src: '/help/search.png', alt: 'Search results for a description, with tags under each title' },
+    image: { src: '/help-images/search.png', alt: 'Search results for a description, with tags under each title' },
   },
   {
     key: 'accession',
@@ -125,7 +125,7 @@ const TUTORIALS: Tutorial[] = [
       to: `/search?${q({ q: EXAMPLE_TEXT, assay_type: 'RNA-Seq', release_from: '2022-01-01' })}`,
       label: 'The lung tumour search, RNA-Seq only, since 2022',
     },
-    image: { src: '/help/filters.png', alt: 'The filter panel with values and project counts' },
+    image: { src: '/help-images/filters.png', alt: 'The filter panel with values and project counts' },
   },
   {
     key: 'tags',
@@ -192,7 +192,7 @@ const TUTORIALS: Tutorial[] = [
         BioProject and SRA study accessions in the first column link to ENA and NCBI.
       </>,
     ],
-    image: { src: '/help/details.png', alt: 'An expanded project with its description, publications and similar projects' },
+    image: { src: '/help-images/details.png', alt: 'An expanded project with its description, publications and similar projects' },
   },
   {
     key: 'files',
@@ -219,7 +219,7 @@ const TUTORIALS: Tutorial[] = [
       <>Where ENA has no processed FASTQ, the files as submitted or the SRA-format file are listed, marked as such.</>,
     ],
     tryIt: { to: `/files/${EXAMPLE_STUDY}`, label: `Files of ${EXAMPLE_STUDY}` },
-    image: { src: '/help/files.png', alt: 'The files page with runs, FASTQ links and the download menu' },
+    image: { src: '/help-images/files.png', alt: 'The files page with runs, FASTQ links and the download menu' },
   },
   {
     key: 'summary',
@@ -276,7 +276,7 @@ const TUTORIALS: Tutorial[] = [
       <>The page address holds your tags, so you can bookmark or share a view.</>,
     ],
     tryIt: { to: `/tags?${q({ tag: ['liver', 'mouse'] })}`, label: 'Projects tagged liver and mouse' },
-    image: { src: '/help/tags.png', alt: 'The Tag explorer with chosen tags, suggestions and related tags' },
+    image: { src: '/help-images/tags.png', alt: 'The Tag explorer with chosen tags, suggestions and related tags' },
   },
   {
     key: 'statistics',
